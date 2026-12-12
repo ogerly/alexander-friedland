@@ -15,8 +15,18 @@ Herkunft: D1 aus `WORKING/WORKPAPER/WP-2026-09-23-GOV-PUSH-Token-Block-Security-
    keine Commits, keine Chat-Protokolle — **auch keine Token-Präfixe**.
 2. **Push-Strategie:** ausschließlich als **einmalige URL**
    (`https://x-access-token:<aus .env>@github.com/...`), nie persistiert.
-   Keine `insteadOf`-Regeln, kein `credential.helper=store` mit Token-Inhalt
-   (`~/.git-credentials` muss leer bleiben).
+   Keine `insteadOf`-Regeln.
+   **Wichtig (12.12.2026, Nachzug):** Der globale `credential.helper=store`
+   (`~/.gitconfig`) schreibt den Token bei jedem erfolgreichen Push automatisch
+   nach `~/.git-credentials`. Deshalb GitHub-Pushes **immer** mit deaktiviertem
+   Helper ausführen:
+
+   ```
+   git -c credential.helper= push "https://x-access-token:<aus .env>@github.com/..." main
+   ```
+
+   `~/.git-credentials` darf **keine github.com-Tokens** enthalten. Einträge anderer
+   Services (z. B. huggingface.co) verbleiben (User-Entscheidung, 23.09.2026).
 3. **Token-Hygiene bei neuen Tokens:**
    - Scope minimal halten (für dieses Repo: Classic PAT mit `repo`
      oder Fine-grained mit **Contents: Read and write** auf dem Repo —

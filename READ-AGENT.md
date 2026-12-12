@@ -76,6 +76,14 @@ WORKING/WORKPAPER/Bewerbungen/
 - OG-Tags für Social Media pro Artikel
 - **URL-Regel:** absolute Artikel-URLs immer `…/alexander-friedland/blog/blog-<slug>.html` (Segment `/blog/` Pflicht)
 - Workflow/Template/Checkliste: `WORKING/WHITEPAPER/blog-artikel-erstellen.md`
+- **Social-Texte pro Artikel (Pflicht):** `WORKING/SOCIAL/JJJJ-MM-TT-SLUG.txt`:
+  KURZ (X) / MITTEL (Telegram) / LANG (LinkedIn) / SKOOL FORUM.
+  **Reiner Text, kein Markdown**, zum freien Kopieren in die Kanäle.
+  Single Source of Truth = die SOCIAL-Datei (Workpaper verweist nur darauf).
+- **Schreibstil (bindend, 12.12.2026):** Kein Bindestrich als Trenner in Texten
+  (Artikel, Social-Posts, README). Stattdessen Punkt, Komma, Doppelpunkt oder neuer Satz.
+  Grund: Bindestrich-Trenner verraten sofort KI, so schreibt niemand.
+  Regel verankert im Whitepaper `blog-artikel-erstellen.md`, Sektion „Schreibstil".
 - RSS-Feed geplant (Workpaper existiert)
 
 ## Video-Blog

@@ -1,0 +1,88 @@
+SOCIAL-TEXT
+Zufall gibt es nicht: Warum jede KI die 17 wählt
+Datum: 12.12.2026
+Kategorie: KI-Architektur & Praxis
+
+Artikel: https://ogerly.github.io/alexander-friedland/blog/blog-zufall-gibt-es-nicht-warum-jede-ki-die-17-waehlt.html
+Hashtags: #KI #LLM #Zufall #Sprachmodelle #Vereinheitlichung
+Vorschau-Bild: wird über og:image automatisch geladen (kein eigenes Bild nötig)
+
+================================================================
+
+KURZ: X (max. 280 Zeichen)
+================================================================
+
+Bittet man ein KI-Modell um eine Zufallszahl zwischen 1 und 30, sagt es: 17. Die meisten Menschen auch.
+
+Kein Zufall. Ein Muster.
+
+https://ogerly.github.io/alexander-friedland/blog/blog-zufall-gibt-es-nicht-warum-jede-ki-die-17-waehlt.html
+
+#KI #LLM #Zufall
+
+================================================================
+
+MITTEL: Telegram (kurz, persönlich, mobil in zwei Blicken lesbar)
+================================================================
+
+Zufall gibt es nicht: Warum jede KI die 17 wählt.
+
+Bittet man ein KI-Modell um eine Zufallszahl zwischen 1 und 30, nennen die meisten Modelle die 17. Und viele Menschen tun es auch. Kein Zufall. Ein Muster.
+
+Die menschliche Verzerrung steckt schon in den Trainingsdaten: Sprachmodelle würfeln nicht, sie wählen das wahrscheinlichste Token. Temperatur 0 heißt: immer 17. Der Sampler ist pseudozufällig. Aber das, woraus er zieht, ist verzerrt.
+
+Der Artikel:
+https://ogerly.github.io/alexander-friedland/blog/blog-zufall-gibt-es-nicht-warum-jede-ki-die-17-waehlt.html
+
+#KI #Sprachmodelle #Zufall #LLM
+
+================================================================
+
+LANG: LinkedIn (Hook in den ersten ~210 Zeichen, 5 bis 8 Hashtags am Ende)
+================================================================
+
+Warum jede KI die 17 wählt. Und was das über „zufällige“ KI-Antworten aussagt.
+
+Bittet man ein Sprachmodell um eine Zufallszahl zwischen 1 und 30, ist die Antwort bei den meisten Modellen dieselbe: 17. Und viele Menschen wählen sie auch. Das ist kein Zufall. Es ist die Grundfunktion eines Sprachmodells: Es wählt, was am besten als Nächstes passt.
+
+Drei Erkenntnisse:
+
+1. Die menschliche Verzerrung sitzt in den Trainingsdaten. Modelle lernen aus Texten, in denen die 17 das klassische Beispiel für „eine beliebige Zahl“ ist.
+
+2. Der Zufall steckt nicht im Modell, sondern im Sampler. Und der zieht aus einer verzerrten Verteilung. Temperatur flacht die Kurve ab, macht das Modell aber nicht zufälliger, nur ungenauer bei Fakten.
+
+3. Das größere Risiko heißt Vereinheitlichung. Ähnliche Trainingsdaten und ähnliches Nachtraining führen zu ähnlichen Antworten, bei vielen Menschen, auf vielen Fragen.
+
+Wenn es auf echten Zufall ankommt (Stichproben, Auslosungen, Sicherheit), gehört der Zufall von außen: Code, Tools, echte Zufallsquellen.
+
+https://ogerly.github.io/alexander-friedland/blog/blog-zufall-gibt-es-nicht-warum-jede-ki-die-17-waehlt.html
+
+#KI #LLM #Zufall #Sprachmodelle #Vereinheitlichung
+
+================================================================
+
+SKOOL FORUM: Community-Post mit Fragen
+================================================================
+
+Kleines Experiment aus der Community. Und ein Ergebnis, das mich nicht loslässt.
+
+Bittet man ein KI-Modell um eine Zufallszahl zwischen 1 und 30, sagen die meisten: 17. Und viele Menschen auch. Das ist kein Zufall, sondern ein Muster. Es offenbart, wie Sprachmodelle wirklich funktionieren.
+
+Ich habe daraus einen Artikel gemacht. Warum wählen Menschen und Modelle dieselbe Zahl? Was haben Temperatur und Sampling damit zu tun? Und wo fängt das eigentliche Risiko an: die Vereinheitlichung unserer Antworten.
+
+https://ogerly.github.io/alexander-friedland/blog/blog-zufall-gibt-es-nicht-warum-jede-ki-die-17-waehlt.html
+
+Fragen an die Community:
+Wer hat das Experiment mit anderen Modellen nachgebaut? Welche Zahl hat gewonnen?
+Wo braucht ihr echten Zufall, und wie geht ihr heute damit um?
+
+================================================================
+
+Hinweise
+================================================================
+
+- Reiner Text, kein Markdown. Abschnitte frei kopieren.
+- X: Link zählt als 23 Zeichen (t.co). Text ist mit voller URL + Hashtags unter 280 bemessen.
+- LinkedIn: Vorschau bricht nach ~210 Zeichen ab („…mehr“). Die ersten Sätze sind der Hook.
+- Vorschau-Bild kommt über og:image automatisch (kein Bild anhängen).
+- Schreibstil (bindend): kein Bindestrich als Trenner. Stattdessen Punkt, Komma, Doppelpunkt oder neuer Satz.

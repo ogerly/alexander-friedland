@@ -47,7 +47,9 @@
 
 | Date | Workpaper | Topic | Description |
 |------|-----------|-------|-------------|
-| 2026-12-12 | WP-2026-12-12-RES-Blog-Zufall-17.md | RES | Neuer Blog-Artikel „Zufall gibt es nicht: Warum jede KI die 17 wählt" (12.12.2026, 10 min, „KI-Architektur & Praxis", 691 W, 1:1 aus NEUER-ARTIKEL-TEXT.md) — volles Publikationspaket: HTML + Hero (`blog-images/zufall-gibt-es-nicht-warum-jede-ki-die-17-waehlt.png`, 1200×630) + metadata (erstes Element, 26 posts) + index.html-Grid + blog/index.html + README (ersetzt Irregular-Block). **Hero:** OpenCode-Image-API fehlgeschlagen (API-Balance leer) → **lokale PIL-Renderung** im Site-Design (glühendes 17 + Histogramm-Spitze bei 17 + orange Markierung; Skript `/tmp/opencode/gen-hero-17.py`). Anreicherung: Orange-Callout (Frage), Cyan-Callout (37/7/42), 2-Karten-Grid (Temperatur), Tabelle (Einsatz/Bewertung), roter Callout (Schluss-Punch). User-Entscheidung: Titel-Option 2, **kein Commit** in dieser Session — Commit/Push + Social-Preview + Posting = Alexander. |
+| 2026-12-12 | WP-2026-12-12-RES-Blog-Zufall-17.md | RES | Neuer Blog-Artikel „Zufall gibt es nicht: Warum jede KI die 17 wählt" (12.12.2026, 10 min, „KI-Architektur & Praxis", 691 W, 1:1 aus NEUER-ARTIKEL-TEXT.md). Volles Publikationspaket: HTML + Hero (`blog-images/zufall-gibt-es-nicht-warum-jede-ki-die-17-waehlt.png`, 1200×630) + metadata (erstes Element, 26 posts) + index.html-Grid + blog/index.html + README (ersetzt Irregular-Block). **Hero:** OpenCode-Image-API fehlgeschlagen (API-Balance leer) → **lokale PIL-Renderung** im Site-Design (glühendes 17 + Histogramm-Spitze bei 17 + orange Markierung; Skript `/tmp/opencode/gen-hero-17.py`). Anreicherung: Orange-Callout (Frage), Cyan-Callout (37/7/42), 2-Karten-Grid (Temperatur), Tabelle (Einsatz/Bewertung), roter Callout (Schluss-Punch). User-Entscheidung: Titel-Option 2, **kein Commit** in dieser Session. Commit/Push + Social-Preview + Posting = Alexander. |
+| 2026-12-12 | WP-2026-12-12-ARCH-Social-Texte-Ordner.md | ARCH | **Social-Texte = fester Prozess (bindend):** Neuer Ordner `WORKING/SOCIAL/` + **eine Textdatei pro Artikel** (`JJJJ-MM-TT-SLUG.txt`, reiner Text, **kein Markdown**) mit Sektionen KURZ (X ≤280, t.co-Regel) / MITTEL (Telegram) / LANG (LinkedIn, Hook ~210 Z. + 5 bis 8 Hashtags) / SKOOL FORUM (Community-Fragen). Erste Datei: 17-Artikel. Whitepaper `blog-artikel-erstellen.md`: SOCIAL-Datei = **6. Pflichtteil** des Publikationspakets + neue Sektion „Social-Texte (Pflicht)" (Kanal-Regeln aus „Besten-Coder"-WP übernommen) + Checkliste + Pfade. READ-AGENT.md Blog-Sektion ergänzt. Single Source of Truth = SOCIAL-Datei (Workpaper verweist nur). **Push blockiert:** `.env`-Token 401 (abgelaufen/revokiert) + SSH-Key nicht bei GitHub → User-Option A (SSH-Key hinterlegen) oder B (frischer Classic PAT `repo` in `.env`); Commit `f501c74` (10 Dateien) lokal bereit. |
+| 2026-12-12 | (User-Regel, bindend) | STYL | **Kein Bindestrich als Trenner in Texten** (Artikel, Social-Posts, README, Kopieteile). Stattdessen Punkt, Komma, Doppelpunkt oder neuer Satz. Zahlen im Fließtext „1 bis 30". Grund (User): Bindestrich-Trenner verraten sofort KI, so schreibt niemand. Verankert: Whitepaper `blog-artikel-erstellen.md` (neue Sektion „Schreibstil"), `READ-AGENT.md`, Hinweise in SOCIAL-Vorlage. Alle aktuellen Texte nachgezogen (17-Artikel, Social-Datei, README, Grids, Metadaten, neue WP-Abschnitte). Gilt für alle zukünftigen Texte. |
 
 ## Key Artifacts
 
@@ -60,6 +62,8 @@
 - `data/blog-metadata.json` — Metadaten aller 26 Artikel
 - `WORKING/WHITEPAPER/` — Stable architecture docs
 - `WORKING/WORKPAPER/` — Session workpapers
+- `WORKING/SOCIAL/`: Social-Texte pro Blog-Artikel (eine .txt je Artikel: KURZ/MITTEL/LANG/SKOOL, reiner Text, kein Markdown). **Pflichtteil des Publikationspakets** (seit 12.12.2026)
+- **Schreibstil (bindend, 12.12.2026):** Kein Bindestrich als Trenner in Texten. Stattdessen Punkt, Komma, Doppelpunkt. Regel: Whitepaper `blog-artikel-erstellen.md`, Sektion „Schreibstil"
 - `.agent.json` — AAMS/2.0 manifest
 - `READ-AGENT.md` — Repository entry point
 
@@ -98,7 +102,9 @@ Dieser Stack funktioniert überall — für jedes Projekt. Keine Cloud, keine Ab
 - Bilder: `blog-images/` (Hero 1200x630px)
 - Metadaten: `data/blog-metadata.json`
 - **URL-Regel:** Projektsite → absolute Artikel-URLs immer `https://ogerly.github.io/alexander-friedland/blog/blog-<slug>.html` (Segment `/blog/` Pflicht in canonical/og:url/Share-Links)
-- Whitepaper: `WORKING/WHITEPAPER/blog-artikel-erstellen.md` (Workflow, Template, Checkliste)
+- **Social-Texte (Pflicht, seit 12.12.2026):** `WORKING/SOCIAL/JJJJ-MM-TT-SLUG.txt` pro Artikel: KURZ (X ≤280, t.co=23 Z.) / MITTEL (Telegram) / LANG (LinkedIn, Hook ~210 Z. + 5 bis 8 Hashtags) / SKOOL FORUM (Community-Fragen); reiner Text, kein Markdown; Single Source of Truth (Workpaper verweist nur)
+- **Schreibstil (bindend, 12.12.2026):** Kein Bindestrich als Trenner in Texten (Artikel, Social, README). Stattdessen Punkt, Komma, Doppelpunkt oder neuer Satz
+- Whitepaper: `WORKING/WHITEPAPER/blog-artikel-erstellen.md` (Workflow, Template, Checkliste, Social-Texte-Sektion)
 
 ### Dozent-Erfahrung
 

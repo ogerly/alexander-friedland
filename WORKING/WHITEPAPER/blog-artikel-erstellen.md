@@ -29,11 +29,12 @@ Eintrag in data/blog-metadata.json (erstes Element)
 Eintrag in index.html (Blog-Grid, erste Position)
 Eintrag in blog/index.html (Blog-Übersicht, erste Position)
 README.md — „Blog — Neuester Artikel" auf dem aktuellsten Stand
+WORKING/SOCIAL/JJJJ-MM-TT-SLUG.txt (Social-Texte: KURZ/MITTEL/LANG/SKOOL)
 ```
 
-**Wichtig:** Meta-Tags, `blog-metadata.json`, `index.html`, `blog/index.html` und
-`README.md` sind ein zusammengehöriges Publikationspaket. Fehlt einer der fünf,
-ist der Artikel **nicht fertig**.
+**Wichtig:** Meta-Tags, `blog-metadata.json`, `index.html`, `blog/index.html`,
+`README.md` und die **Social-Textdatei** sind ein zusammengehöriges Publikationspaket.
+Fehlt einer der sechs, ist der Artikel **nicht fertig**.
 
 ### URL-Regel (Pflicht)
 
@@ -453,6 +454,51 @@ ein „Neuester Artikel"-Block, keine Liste.
 
 ---
 
+## Social-Texte (Pflicht)
+
+**Fester Ordner:** `WORKING/SOCIAL/`: eine Textdatei pro Artikel.
+
+**Namen:** `JJJJ-MM-TT-SLUG.txt` (Datum zuerst = chronologisch; Slug = Artikel-Slug).
+Beispiel: `2026-12-12-zufall-gibt-es-nicht-warum-jede-ki-die-17-waehlt.txt`.
+
+**Format: reiner Text, kein Markdown.** Keine `#`, keine `**`, keine `>`. Der Text
+muss per Markieren + Kopieren direkt in die Kanäle passen.
+
+**Inhalt je Datei (in dieser Reihenfolge):**
+
+1. **Kopf:** Titel, Datum, Kategorie, Artikel-URL (absolute, mit `/blog/`-Segment),
+   Hashtag-Basis, Hinweis „Vorschau-Bild: wird über og:image automatisch geladen"
+2. **KURZ: X** (max. 280 Zeichen inkl. URL + Hashtags.
+   Zählweise: Link zählt als 23 Zeichen (t.co). Der Text muss in beiden Zählweisen unter 280 bleiben.)
+3. **MITTEL: Telegram** (kurz, persönlich, mobil in zwei Blicken lesbar, 3 bis 5 Hashtags optional)
+4. **LANG: LinkedIn** (Vorschau bricht nach ~210 Zeichen ab („…mehr“).
+   Die ersten Sätze sind der Hook. 5 bis 8 Hashtags am Ende.)
+5. **SKOOL FORUM** (Community-Post: Einstieg + Artikel + **konkrete Fragen an die Community**)
+6. **Hinweise** (Zählweise, Vorschau-Bild via og:image)
+
+**Regeln:**
+
+- Single Source of Truth = die SOCIAL-Datei. Das Workpaper verweist darauf
+  (`## social-media`-Sektion: kurzer Verweis, keine zweite Volltext-Version).
+- Keine erfundenen Behauptungen (z. B. „Ich habe das 100-mal getestet") —
+  nur, was im Artikel steht.
+- Links immer die absolute Artikel-URL (URL-Regel oben).
+- Vorschau-Bild kommt über og:image automatisch — kein Bild anhängen.
+
+## Schreibstil (bindend, seit 12.12.2026)
+
+**Kein Bindestrich als Trenner.** In keinem Text (Artikel, Social-Posts, README,
+Kopierteile) wird der Bindestrich („—" oder „ - ") als Trenner zwischen Sätzen,
+Satzteilen oder Begriffen verwendet. Das liest sich sofort nach KI. So schreibt niemand.
+
+- Stattdessen: Punkt (neuer Satz), Komma oder Doppelpunkt. Bei Bedarf umformulieren.
+- Zahlen im Fließtext: „1 bis 30", nicht „1-30".
+- Gilt für alle zukünftigen Texte. Bestehende Abschnitte in alten Dokumenten bleiben
+  historische Aufzeichnungen und werden nicht nachgezogen.
+- (User-Entscheidung, 12.12.2026, bindend)
+
+---
+
 ## Checkliste
 
 - [ ] Titel, Slug, Datum, Kategorie, Tags, Lesezeit festgelegt
@@ -469,6 +515,7 @@ ein „Neuester Artikel"-Block, keine Liste.
 - [ ] `index.html`: Blog-Grid, neuer Eintrag an erster Position
 - [ ] `blog/index.html`: Blog-Übersicht, neuer Eintrag an erster Position
 - [ ] **`README.md`: „Blog — Neuester Artikel" oben aktualisiert (Pflicht — wie die Meta-Tags)**
+- [ ] **`WORKING/SOCIAL/JJJJ-MM-TT-SLUG.txt`** mit KURZ (X) / MITTEL (Telegram) / LANG (LinkedIn) / SKOOL FORUM angelegt. Reiner Text, kein Markdown (Pflicht, Sektion „Social-Texte" oben)
 - [ ] Social-Media-Preview geprüft: https://www.opengraph.xyz/
 - [ ] Repo-Seite geprüft: https://github.com/ogerly/alexander-friedland (README zeigt Neuesten Artikel oben)
 
@@ -495,6 +542,7 @@ ein „Neuester Artikel"-Block, keine Liste.
 | Blog-Grid (alle Artikel) | `index.html` → Abschnitt „Schreibwerk & Logbuch" |
 | Blog-Übersicht (alle Artikel) | `blog/index.html` |
 | README (neuester Artikel) | `README.md` |
+| Social-Texte (pro Artikel) | `WORKING/SOCIAL/JJJJ-MM-TT-SLUG.txt` |
 | Hauptseite | `index.html` |
 | Haupt-CSS | `style.css` |
 | Tailwind CDN | `https://cdn.tailwindcss.com` |

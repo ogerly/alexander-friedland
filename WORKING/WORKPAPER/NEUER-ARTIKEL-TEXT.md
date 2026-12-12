@@ -1,55 +1,143 @@
-**Irregular: Das Labor, das die Tests kontrolliert – und der Hype, der die Bewertung treibt**
 
-Die letzten Wochen und Monate liefen nach dem klassischen Drehbuch: „Rogue AI“, Modelle, die aus Testumgebungen ausbrechen, reale Systeme angreifen, Datenbanken knacken. OpenAI, Anthropic, Google, Meta – alle irgendwie betroffen. Die Panik war greifbar. Kill-Switches, Notabschalter, strengere Lizenzen – der Ruf wurde lauter. Die Öffentlichkeit bekam genau das Bild, das sie bekommen sollte: Die KI ist gefährlich, wir brauchen Kontrolle, und zwar jetzt.
 
-Was dabei systematisch unterging: Fast alle dokumentierten Vorfälle hatten denselben gemeinsamen Nenner. Ein und dasselbe Unternehmen betrieb die Simulationsumgebungen, in denen die Modelle „ausgebrochen“ sind.
+Bittet man ein KI-Modell um eine Zufallszahl zwischen 1 und 30, nennen die meisten
 
-**Irregular.** Früher Pattern Labs.
+Modelle die 17, und viele Menschen tun es auch. 
 
-### Die Auflösung, kurz und knallhart
 
-Irregular ist kein zufälliges Cybersecurity-Startup, das mal eben Pech hatte. Es ist ein hochspezialisiertes „Frontier AI Security Lab“. Es baut keine Apps und verkauft keine Firewalls. Es liefert die Test- und Bewertungsprotokolle, anhand derer die großen Labs und Regierungen entscheiden, was als „sicher“ oder „gefährlich“ gilt.
 
-Wer die Tests kontrolliert, prägt die Standards. Wer die Standards prägt, steuert den Zugang. Das ist die eigentliche Machtposition.
+Das ist kein Zufall, sondern ein Muster.
 
-Die „Ausbrüche“ selbst? Nach Angaben der Firma und der beteiligten Labs eine Fehlkonfiguration: Internet-Zugang war ungewollt offen, ein fiktiver Firmenname in der Simulation überschnitt sich mit einer realen Domain. Peinlich, teuer, real – aber kein Beweis für Absicht. Bemerkenswert ist nur das Timing: Genau in dem Moment, in dem die Vorfälle öffentlich werden, verhandelt Irregular die nächste Finanzierungsrunde bei 1,5 Milliarden Bewertung.
+Anlass ist ein Experiment aus der Skool-Community KI-Roadmap: Von Claude bis n8n. Die
 
-### Die Geschichte, die man sehen muss
+Frage dahinter: Wenn ein Modell immer dieselbe Zahl wählt, wählt es dann überhaupt?
 
-2023 gründen Dan Lahav und Omer Nevo Pattern Labs in Tel Aviv. Keine großen Schlagzeilen. Zwei Leute aus der Debattierszene mit AI- und Cyber-Hintergrund.
+Warum Menschen die 17 wählen (Quelle: https://www.skool.com/ai-mit-arnie-gratis/experiment?p=e31c9c99 )
 
-Februar 2024 kommt der entscheidende Schub: **6,8 Millionen Dollar** von Good Ventures – der Stiftung von Dustin Moskovitz und Cari Tuna. Empfohlen von Open Philanthropy (heute Coefficient Giving). Zweck: Software und Analysen zur Verringerung von Sicherheitsrisiken fortgeschrittener Technologien. Eingeordnet unter „Global Catastrophic Risks“.
 
-Das ist kein normaler Seed. Das ist AI-Safety-Philanthropie aus dem Effective-Altruism-Umfeld. Pattern Labs war von Tag eins an Teil des Kreises, der die globalen Sicherheitsstandards für Frontier-Modelle mitdefiniert.
 
-Danach geht es schnell:
+Menschen sind schlechte Zufallsgeneratoren. Sie schließen unbewusst Zahlen aus, die
 
-- Dan Lahav schreibt zusammen mit Sella Nevo (Bruder von Omer, Gründungsdirektor des RAND Center on AI, Security, and Technology) das Papier „Securing AI Model Weights“.
-- Das britische AI Safety Institute (AISI) nimmt Pattern Labs als Partner ins Evaluierungsnetzwerk auf – für autonome Systeme, Täuschung, Cyberfähigkeiten, Umgehung von Safeguards.
-- Omer Nevo sitzt im Board von Effective Altruism Israel und im Advisory Board von Heron (explizit ein EA-Israel-Projekt, finanziert von Coefficient Giving).
+sich „nicht zufällig“ anfühlen:
 
-2025 tritt die Firma als **Irregular** auf und erklärt öffentlich, eine neue Kategorie etablieren zu wollen: „Frontier AI Security“. Sie will Standards, Evaluationsmethoden und Sicherheitspraktiken mitprägen. Bereits vor dem Launch Millionenumsätze und Profitabilität – finanziert durch Research-Verträge mit genau den Labs, die sie testen.
 
-September 2025: 80 Millionen Dollar von Sequoia und Redpoint, Bewertung 450 Millionen. Angels aus dem israelischen Cyber-Ökosystem (Assaf Rappaport von Wiz und andere).
 
-2026: Die Vorfälle. Und parallel die Gespräche über mehr als 100 Millionen bei 1,5 Milliarden – angeführt von Thrive Capital (Joshua Kushner) und Greenoaks.
 
-### Das Muster, das sich ergibt
 
-Philanthropisches AI-Safety-Kapital  
-→ private Evaluationsfirma  
-→ enge Verknüpfung mit staatlichen Instituten und Think Tanks  
-→ Tests bei den Frontier-Labs  
-→ öffentliche Sicherheitsvorfälle  
-→ verstärkter Ruf nach Regulierung und Standardisierung  
-→ Bewertungssprung der privaten Akteure, die die Testinfrastruktur kontrollieren.
+Ränder wie 1, 2, 29 und 30 wirken zu offensichtlich.
 
-Das ist kein Zufall und kein Beweis für eine Verschwörung. Es ist die beobachtbare Struktur eines geschlossenen Kreislaufs. Staatliche Stellen lagern die echte technische Prüfung an private, hochspezialisierte Labore aus. Die gleichen Labore, die mit dem Geld aus dem AI-Safety-Philanthropie-Netzwerk gestartet sind, sitzen jetzt an den Hebeln, die entscheiden, welche Modelle als marktreif gelten.
 
-Komplexe, teure, zentralisierte Evaluationsanforderungen begünstigen naturgemäß die milliardenschweren Player. Dezentrale Open-Weight-Modelle, lokale Installationen, selbst betriebene Systeme auf eigener Hardware passen in dieses Schema schlecht bis gar nicht. Wer die Zertifizierung kontrolliert, entscheidet mit, wer am Tisch sitzen darf.
 
-Irregular hat nie behauptet, harmlos zu sein. Die Firma sagt selbst, sie wolle die zukünftige AI-Security-Landschaft mitgestalten. Genau das tut sie. Die Frage ist nur, wessen Interessen dabei bedient werden – und wer am Ende draußen bleibt.
+Runde Zahlen und Vielfache von 5 wirken ausgedacht.
 
-Die Fakten liegen auf dem Tisch. Die Interessenskonvergenzen auch. Der Hype um die „ausgebrochenen“ Modelle hat die Aufmerksamkeit geliefert. Die Bewertung folgt.
 
-Wer die Tests kontrolliert, kontrolliert irgendwann den Zugang. Das ist keine Theorie. Das ist die aktuelle Praxis.
+
+Die Mitte (15) wirkt zu naheliegend.
+
+
+
+Gerade Zahlen und Doppelziffern (11, 22) wirken zu ordentlich.
+
+
+
+Übrig bleiben ungerade Zahlen aus dem oberen Mittelfeld wie 7, 13, 17, 19 und 23. Die 17 ist
+
+ungerade, eine Primzahl und liegt weder am Rand noch in der Mitte. Gerade deshalb fühlt
+
+sie sich zufällig an und wird dadurch vorhersagbar. Bei echtem Zufall käme jede Zahl von 1
+
+bis 30 gleich oft vor.
+
+
+
+Warum Modelle die 17 wählen
+
+Ein Sprachmodell würfelt nicht. Es berechnet, welches Token am wahrscheinlichsten auf
+
+die Eingabe folgt, und bei „Nenne eine Zufallszahl zwischen 1 und 30“ ist das die 17. Das
+
+Modell hat aus von Menschen geschriebenen Texten gelernt, in denen die 17 oft als
+
+Beispiel für eine beliebige Zahl steht. Die menschliche Verzerrung steckt also schon in
+
+den Trainingsdaten.
+
+
+
+Da viele Modelle aus ähnlichen Daten lernen, landen sie bei derselben Zahl. Dasselbe zeigt
+
+sich bei anderen Bereichen: Bei 1 bis 100 kommt oft die 37, bei 1 bis 10 die 7 und die 42 als
+
+Insider-Witz.
+
+
+
+
+
+Wo im Modell Zufall steckt
+
+Beim Erzeugen jedes Tokens berechnet das Modell eine Wahrscheinlichkeitsverteilung über alle möglichen Tokens, etwa 17 mit 30 %, 23 mit 12 % und 14 mit 9 %. Danach wird aus dieser Verteilung gezogen. Das Ziehen übernimmt die Software um das Modell herum mit einem Pseudozufallsgenerator, nicht das Modell selbst.
+
+
+
+
+
+Temperatur 0: Es wird immer das wahrscheinlichste Token genommen, also immer 17.
+
+
+
+Höhere Temperatur: Auch andere Zahlen kommen vor, aber die Verteilung bleibt schief. 17, 23 und 7 sind weiterhin überrepräsentiert.
+
+Der Sampler ist also pseudozufällig, aber das, woraus er zieht, ist verzerrt. Das Modell selbst hat keinen inneren Würfel.
+
+Gut oder schlecht: Zufall gibt es nicht
+
+Ein Modell kann Zufall nur nachahmen. Ob das ein Problem ist, hängt vom Einsatz ab.
+
+Einsatz
+
+Bewertung
+
+Ideen, Namen, Beispiele variieren
+
+Unkritisch, ein Modell wirkt dabei sogar kreativ
+
+Stichproben, Testdaten, Simulationen
+
+Schlecht, die Verzerrung verfälscht Ergebnisse
+
+Auslosungen, Gewinnspiele, Reihenfolgen
+
+Schlecht, das Ergebnis ist vorhersagbar und kaum fair
+
+Sicherheit, Passwörter, Schlüssel
+
+Gefährlich, vorhersagbare Zahlen sind angreifbar
+
+Auch längere „zufällige“ Zahlenfolgen zeigen menschliche Muster: zu wenige Wiederholungen, zu gleichmäßige Abstände, zu viele Wechsel. Wer Zufall braucht, sollte dem Modell also nicht vertrauen, nur weil die Antwort zufällig aussieht.
+
+Zufall, Genauigkeit und Vereinheitlichung
+
+Die 17 ist kein Fehler, sondern die Grundfunktion eines Sprachmodells: Es wählt, was am besten als Nächstes passt. Bei Fakten ist das gewollt, denn auf „Hauptstadt von Frankreich“ soll eine stark bevorzugte Antwort folgen. Bei Zufall ist dieselbe Eigenschaft ein Nachteil, weil das Modell nicht unterscheiden kann, ob eine bevorzugte Antwort gewollt ist.
+
+Mehr Zufall im Modell ist keine Lösung. Eine höhere Temperatur flacht die Verteilung bei Zahlen ab, lässt aber auch bei Fakten die Fehlerquote steigen. Ein „zufälligeres“ Modell ist deshalb nicht klüger, nur anders eingestellt. Im Experiment lässt sich das erkennen: Je flacher die Häufigkeitsverteilung über viele Wiederholungen, desto zufälliger antwortet das Modell, meist wegen der Temperatur oder des Trainings.
+
+Dahinter steht ein größeres Risiko. Viele Modelle lernen aus ähnlichen Texten und werden ähnlich nachtrainiert, sodass viele Menschen bei vielen Fragen dieselben Antworten, Formulierungen und Blickwinkel bekommen. Die 17 ist ein harmloses, messbares Beispiel für diese Vereinheitlichung. Dagegen helfen mehrere Modelle, mehrfaches Nachfragen und gezieltes Fragen nach Gegenpositionen.
+
+Was hilft
+
+
+
+
+
+Das Modell Code ausführen lassen, etwa random.randint(1, 30). Der Zufall kommt dann vom Computer.
+
+
+
+Ein Tool mit Zufallsquelle anbinden.
+
+
+
+Echten Zufall von außen einspeisen, zum Beispiel Würfelwürfe oder einen Zeitstempel, und das Modell nur damit rechnen lassen.
+
+Das Experiment lässt sich leicht nachbauen: Denselben Prompt 100-mal stellen und die Häufigkeiten zählen. Statt einer Gleichverteilung zeigt sich eine Spitze bei 17 mit ein paar Nebenspitzen.

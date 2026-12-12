@@ -1,0 +1,744 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Zufall gibt es nicht: Warum jede KI die 17 wählt | Alexander Friedland</title>
+  <meta name="description" content="Bittet man ein KI-Modell um eine Zufallszahl zwischen 1 und 30, wählen die meisten die 17. Und viele Menschen tun es auch. Warum das kein Zufall ist.">
+  <link rel="canonical" href="https://ogerly.github.io/alexander-friedland/blog/blog-zufall-gibt-es-nicht-warum-jede-ki-die-17-waehlt.html">
+  
+  <!-- Open Graph -->
+  <meta property="og:type" content="article">
+  <meta property="og:site_name" content="Alexander Friedland">
+  <meta property="og:title" content="Zufall gibt es nicht: Warum jede KI die 17 wählt">
+  <meta property="og:description" content="Bittet man ein KI-Modell um eine Zufallszahl zwischen 1 und 30, wählen die meisten die 17. Und viele Menschen tun es auch. Warum das kein Zufall ist.">
+  <meta property="og:image" content="https://ogerly.github.io/alexander-friedland/blog-images/zufall-gibt-es-nicht-warum-jede-ki-die-17-waehlt.png">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta property="og:url" content="https://ogerly.github.io/alexander-friedland/blog/blog-zufall-gibt-es-nicht-warum-jede-ki-die-17-waehlt.html">
+  <meta property="article:published_time" content="2026-12-12T00:00:00Z">
+  <meta property="article:author" content="Alexander Friedland">
+  <meta property="article:section" content="KI-Architektur &amp; Praxis">
+  
+  <!-- Twitter Card -->
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="Zufall gibt es nicht: Warum jede KI die 17 wählt">
+  <meta name="twitter:description" content="Bittet man ein KI-Modell um eine Zufallszahl zwischen 1 und 30, wählen die meisten die 17. Und viele Menschen tun es auch. Warum das kein Zufall ist.">
+  <meta name="twitter:image" content="https://ogerly.github.io/alexander-friedland/blog-images/zufall-gibt-es-nicht-warum-jede-ki-die-17-waehlt.png">
+  
+  <link rel="stylesheet" href="../style.css">
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link href="https://cdn.jsdelivr.net/npm/daisyui@4.12.14/dist/full.css" rel="stylesheet" type="text/css" />
+    <style>
+    /* Blog Article Styles */
+    :root {
+      --void: #0a0f14;
+      --void-light: #111927;
+      --off-white: #e0e6ed;
+      --cyber-cyan: #00D9FF;
+      --copper-orange: #FF8C42;
+      --emerald: #10B981;
+      --amber: #F59E0B;
+      --red: #EF4444;
+      --purple: #8B5CF6;
+    }
+    
+    * { margin: 0; padding: 0; box-sizing: border-box; }
+    
+    body {
+      font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+      background: var(--void);
+      color: var(--off-white);
+      line-height: 1.7;
+    }
+    
+    .hero {
+      position: relative;
+      width: 100%;
+      height: clamp(300px, 45vh, 640px);
+      overflow: hidden;
+    }
+    
+    .hero img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      opacity: 0.6;
+    }
+    
+    .hero-overlay {
+      position: absolute;
+      inset: 0;
+      background: linear-gradient(to bottom, transparent, var(--void) 95%);
+    }
+    
+    .hero-section {
+      position: relative;
+      margin-top: -200px;
+      padding: 80px 20px 60px;
+      max-width: 896px;
+      margin-left: auto;
+      margin-right: auto;
+    }
+    
+    .breadcrumb {
+      font-size: 14px;
+      color: rgba(0, 217, 255, 0.6);
+      margin-bottom: 32px;
+    }
+    
+    .breadcrumb a {
+      color: var(--cyber-cyan);
+      text-decoration: none;
+    }
+    
+    .breadcrumb a:hover {
+      text-decoration: underline;
+    }
+    
+    .meta-info {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 16px;
+      align-items: center;
+      justify-content: space-between;
+      margin-bottom: 24px;
+      font-size: 14px;
+      color: rgba(224, 230, 237, 0.7);
+    }
+    
+    .meta-tags {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+    }
+    
+    .tag {
+      display: inline-block;
+      padding: 4px 12px;
+      border: 1px solid rgba(0, 217, 255, 0.5);
+      border-radius: 9999px;
+      color: var(--cyber-cyan);
+      font-size: 13px;
+    }
+    
+    h1 {
+      font-size: 2.5rem;
+      font-weight: bold;
+      color: var(--copper-orange);
+      margin-bottom: 24px;
+      line-height: 1.2;
+    }
+    
+    @media (min-width: 640px) {
+      h1 { font-size: 3rem; }
+    }
+    
+    @media (min-width: 1024px) {
+      h1 { font-size: 3.75rem; }
+    }
+    
+    .subtitle {
+      font-size: 1.25rem;
+      color: rgba(0, 217, 255, 0.9);
+      margin-bottom: 32px;
+      line-height: 1.6;
+    }
+    
+    @media (min-width: 640px) {
+      .subtitle { font-size: 1.5rem; }
+    }
+    
+    .article-content {
+      max-width: 896px;
+      margin: 0 auto;
+      padding: 48px 20px;
+    }
+    
+    .article-content h2 {
+      font-size: 1.875rem;
+      font-weight: bold;
+      color: var(--copper-orange);
+      margin-top: 48px;
+      margin-bottom: 24px;
+    }
+    
+    @media (min-width: 640px) {
+      .article-content h2 { font-size: 2.25rem; }
+    }
+    
+    .article-content h3 {
+      font-size: 1.5rem;
+      font-weight: bold;
+      margin-top: 32px;
+      margin-bottom: 16px;
+    }
+    
+    .article-content h3.cyan { color: var(--cyber-cyan); }
+    .article-content h3.emerald { color: var(--emerald); }
+    
+    .article-content p {
+      margin-bottom: 24px;
+      line-height: 1.8;
+    }
+    
+    .article-content p.text-xl {
+      font-size: 1.25rem;
+    }
+    
+    .article-content p.text-lg {
+      font-size: 1.125rem;
+    }
+    
+    .article-content strong {
+      color: var(--copper-orange);
+      font-weight: 600;
+    }
+    
+    .article-content em {
+      color: var(--cyber-cyan);
+      font-style: italic;
+    }
+    
+    .article-content a {
+      color: var(--cyber-cyan);
+      text-decoration: none;
+    }
+    
+    .article-content a:hover {
+      text-decoration: underline;
+    }
+    
+    .article-content code {
+      background: rgba(102, 217, 255, 0.1);
+      padding: 0.2rem 0.4rem;
+      border-radius: 0.25rem;
+      font-family: 'Courier New', monospace;
+      font-size: 0.9em;
+      color: var(--cyber-cyan);
+    }
+    
+    .article-content blockquote {
+      margin-top: 32px;
+      margin-bottom: 32px;
+      padding: 24px;
+      border-left: 4px solid var(--cyber-cyan);
+      background: rgba(255, 255, 255, 0.03);
+      border-radius: 0.5rem;
+    }
+    
+    .article-content blockquote.cyan {
+      border-left-color: var(--cyber-cyan);
+      color: var(--cyber-cyan);
+    }
+    
+    .article-content blockquote.orange {
+      border-left-color: var(--copper-orange);
+      color: var(--copper-orange);
+    }
+    
+    .article-content ul {
+      margin-top: 16px;
+      margin-bottom: 24px;
+      list-style: none;
+      padding-left: 0;
+    }
+    
+    .article-content ul.space-y-2 > li {
+      margin-bottom: 8px;
+    }
+    
+    .article-content ul.space-y-3 > li {
+      margin-bottom: 12px;
+    }
+    
+    .article-content ul.space-y-4 > li {
+      margin-bottom: 16px;
+    }
+    
+    .article-content ol {
+      margin-top: 16px;
+      margin-bottom: 24px;
+      padding-left: 1.5rem;
+    }
+    
+    .article-content ol > li {
+      margin-bottom: 8px;
+    }
+    
+    .article-content figure {
+      margin-top: 48px;
+      margin-bottom: 48px;
+    }
+    
+    .article-content figure img {
+      width: 100%;
+      border-radius: 0.5rem;
+      border: 1px solid rgba(0, 217, 255, 0.3);
+    }
+    
+    .article-content figcaption {
+      text-align: center;
+      font-size: 14px;
+      color: rgba(224, 230, 237, 0.6);
+      margin-top: 16px;
+    }
+    
+    /* Callout boxes */
+    .callout {
+      padding: 24px;
+      margin-top: 32px;
+      margin-bottom: 32px;
+      border-radius: 0.5rem;
+    }
+    
+    .callout.red {
+      background: rgba(239, 68, 68, 0.1);
+      border: 1px solid rgba(239, 68, 68, 0.3);
+      text-align: center;
+    }
+    
+    .callout.red p {
+      margin-bottom: 0;
+    }
+    
+    .callout.cyan {
+      background: rgba(0, 217, 255, 0.1);
+      border: 1px solid rgba(0, 217, 255, 0.3);
+      text-align: center;
+    }
+    
+    .callout.cyan p {
+      margin-bottom: 0;
+    }
+    
+    .callout.orange {
+      background: rgba(255, 140, 66, 0.1);
+      border: 1px solid rgba(255, 140, 66, 0.3);
+      text-align: center;
+    }
+    
+    .callout.orange p {
+      margin-bottom: 0;
+    }
+    
+    .callout.emerald {
+      background: rgba(16, 185, 129, 0.1);
+      border: 1px solid rgba(16, 185, 129, 0.3);
+      text-align: center;
+    }
+    
+    .callout.emerald p {
+      margin-bottom: 0;
+    }
+    
+    .callout-left-cyan {
+      border-left: 4px solid var(--cyber-cyan);
+      background: rgba(0, 217, 255, 0.05);
+      padding: 24px;
+      margin-top: 32px;
+      margin-bottom: 32px;
+      border-radius: 0 0.5rem 0.5rem 0;
+    }
+    
+    .callout-left-orange {
+      border-left: 4px solid var(--copper-orange);
+      background: rgba(255, 140, 66, 0.05);
+      padding: 24px;
+      margin-top: 32px;
+      margin-bottom: 32px;
+      border-radius: 0 0.5rem 0.5rem 0;
+    }
+    
+    .callout-left-red {
+      border-left: 4px solid var(--red);
+      background: rgba(239, 68, 68, 0.05);
+      padding: 24px;
+      margin-top: 32px;
+      margin-bottom: 32px;
+      border-radius: 0 0.5rem 0.5rem 0;
+    }
+    
+    /* Grid layouts — Tailwind/DaisyUI grid-cols-* Klassen werden genutzt */
+    
+    .card {
+      padding: 20px;
+      border-radius: 0.5rem;
+      border: 1px solid rgba(224, 230, 237, 0.15);
+      background: rgba(224, 230, 237, 0.05);
+    }
+    
+    .card.cyan {
+      border-color: rgba(0, 217, 255, 0.3);
+      background: rgba(0, 217, 255, 0.1);
+    }
+    
+    .card.orange {
+      border-color: rgba(255, 140, 66, 0.3);
+      background: rgba(255, 140, 66, 0.1);
+    }
+    
+    .card.emerald {
+      border-color: rgba(16, 185, 129, 0.3);
+      background: rgba(16, 185, 129, 0.1);
+    }
+    
+    .card.amber {
+      border-color: rgba(245, 158, 11, 0.3);
+      background: rgba(245, 158, 11, 0.1);
+    }
+    
+    .card.purple {
+      border-color: rgba(139, 92, 246, 0.3);
+      background: rgba(139, 92, 246, 0.1);
+    }
+    
+    .card.red {
+      border-color: rgba(239, 68, 68, 0.3);
+      background: rgba(239, 68, 68, 0.1);
+    }
+    
+    .card.void {
+      border-color: rgba(224, 230, 237, 0.1);
+      background: rgba(10, 15, 20, 0.5);
+    }
+    
+    /* Gradient cards */
+    .gradient-card {
+      padding: 24px;
+      border-radius: 0.5rem;
+      border: 1px solid rgba(0, 217, 255, 0.3);
+      background: linear-gradient(135deg, rgba(0, 217, 255, 0.1), rgba(10, 15, 20, 0.5));
+      margin-top: 32px;
+      margin-bottom: 32px;
+    }
+    
+    .gradient-card-orange {
+      padding: 24px;
+      border-radius: 0.5rem;
+      border: 1px solid rgba(255, 140, 66, 0.3);
+      background: linear-gradient(135deg, rgba(255, 140, 66, 0.1), rgba(10, 15, 20, 0.5));
+      margin-top: 32px;
+      margin-bottom: 32px;
+    }
+    
+    /* Flex layouts */
+    .flex { display: flex; }
+    .flex-col { flex-direction: column; }
+    .items-start { align-items: flex-start; }
+    .items-center { align-items: center; }
+    .gap-2 { gap: 8px; }
+    .gap-3 { gap: 12px; }
+    .gap-4 { gap: 16px; }
+    .gap-6 { gap: 24px; }
+    .gap-8 { gap: 32px; }
+    .flex-wrap { flex-wrap: wrap; }
+    .justify-between { justify-content: space-between; }
+    
+    @media (min-width: 768px) {
+      .md\:flex-row { flex-direction: row; }
+    }
+    
+    /* Table */
+    .table-container {
+      overflow-x: auto;
+      margin-top: 32px;
+      margin-bottom: 32px;
+    }
+    
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      font-size: 14px;
+    }
+    
+    th {
+      padding: 12px;
+      text-align: left;
+      background: rgba(255, 140, 66, 0.2);
+      color: var(--copper-orange);
+      font-weight: bold;
+      border: 1px solid rgba(224, 230, 237, 0.1);
+    }
+    
+    td {
+      padding: 12px;
+      border: 1px solid rgba(224, 230, 237, 0.1);
+      color: rgba(224, 230, 237, 0.8);
+    }
+    
+    tr:nth-child(even) td {
+      background: rgba(255, 255, 255, 0.05);
+    }
+    
+    /* Code block */
+    .code-block {
+      background: rgba(10, 15, 20, 0.8);
+      border: 1px solid rgba(0, 217, 255, 0.4);
+      border-radius: 0.5rem;
+      padding: 24px;
+      margin-top: 32px;
+      margin-bottom: 32px;
+      font-family: 'Courier New', monospace;
+      font-size: 14px;
+      line-height: 1.6;
+    }
+    
+    .code-block .comment { color: rgba(0, 217, 255, 0.6); }
+    .code-block .code { color: var(--cyber-cyan); }
+    
+    /* Author section */
+    .author-section {
+      padding: 48px 20px;
+      border-top: 1px solid rgba(255, 140, 66, 0.2);
+      max-width: 896px;
+      margin: 0 auto;
+    }
+    
+    .author-info {
+      font-size: 14px;
+      color: rgba(224, 230, 237, 0.6);
+      font-style: italic;
+    }
+    
+    /* Back to blog */
+    .back-link {
+      display: inline-block;
+      padding: 12px 24px;
+      border: 1px solid rgba(0, 217, 255, 0.5);
+      border-radius: 0.5rem;
+      color: var(--cyber-cyan);
+      text-decoration: none;
+      font-weight: bold;
+      margin-top: 32px;
+      transition: all 0.3s;
+    }
+    
+    .back-link:hover {
+      background: rgba(0, 217, 255, 0.2);
+      border-color: var(--cyber-cyan);
+    }
+    
+    .section-spacer {
+      height: 96px;
+    }
+    
+    /* Utility classes used in articles */
+    .text-cyber-cyan { color: var(--cyber-cyan); }
+    .text-copper-orange { color: var(--copper-orange); }
+    .text-emerald-400 { color: var(--emerald); }
+    .text-amber-400 { color: var(--amber); }
+    .text-red-400 { color: var(--red); }
+    .text-purple-400 { color: var(--purple); }
+    .text-off-white\/60 { color: rgba(224, 230, 237, 0.6); }
+    .text-off-white\/70 { color: rgba(224, 230, 237, 0.7); }
+    .text-off-white\/80 { color: rgba(224, 230, 237, 0.8); }
+    .text-off-white\/90 { color: rgba(224, 230, 237, 0.9); }
+    .text-off-white\/50 { color: rgba(224, 230, 237, 0.5); }
+    .font-bold { font-weight: bold; }
+    .font-semibold { font-weight: 600; }
+    .italic { font-style: italic; }
+    .text-center { text-align: center; }
+    .text-sm { font-size: 14px; }
+    .text-xs { font-size: 12px; }
+    .text-lg { font-size: 1.125rem; }
+    .text-xl { font-size: 1.25rem; }
+    .text-2xl { font-size: 1.5rem; }
+    .text-3xl { font-size: 1.875rem; }
+    .text-4xl { font-size: 2.25rem; }
+    .mt-1 { margin-top: 4px; }
+    .mt-2 { margin-top: 8px; }
+    .mt-3 { margin-top: 12px; }
+    .mt-4 { margin-top: 16px; }
+    .mt-6 { margin-top: 24px; }
+    .mt-8 { margin-top: 32px; }
+    .mt-10 { margin-top: 40px; }
+    .mt-12 { margin-top: 48px; }
+    .mt-16 { margin-top: 64px; }
+    .mb-1 { margin-bottom: 4px; }
+    .mb-2 { margin-bottom: 8px; }
+    .mb-3 { margin-bottom: 12px; }
+    .mb-4 { margin-bottom: 16px; }
+    .mb-6 { margin-bottom: 24px; }
+    .mb-8 { margin-bottom: 32px; }
+    .mb-12 { margin-bottom: 48px; }
+    .mr-1 { margin-right: 4px; }
+    .mr-3 { margin-right: 12px; }
+    .w-full { width: 100%; }
+    .rounded-lg { border-radius: 0.5rem; }
+    .rounded-r { border-radius: 0 0.5rem 0.5rem 0; }
+    .border-t { border-top: 1px solid rgba(224, 230, 237, 0.1); }
+    .pt-6 { padding-top: 24px; }
+    .pt-8 { padding-top: 32px; }
+    .pb-16 { padding-bottom: 64px; }
+    .pb-12 { padding-bottom: 48px; }
+    .px-4 { padding-left: 16px; padding-right: 16px; }
+    .py-12 { padding-top: 48px; padding-bottom: 48px; }
+  </style>
+</head>
+
+<body>
+
+  <!-- Hero -->
+  <div class="hero">
+    <img src="../blog-images/zufall-gibt-es-nicht-warum-jede-ki-die-17-waehlt.png" alt="Zufall gibt es nicht: Warum jede KI die 17 wählt">
+    <div class="hero-overlay"></div>
+  </div>
+
+  <!-- Hero Content -->
+  <div class="hero-section">
+    <nav class="breadcrumb">
+      <a href="../index.html">Home</a>
+      <span class="mx-2">/</span>
+      <a href="../blog/index.html">Blog</a>
+      <span class="mx-2">/</span>
+      <span class="text-off-white/90">Zufall gibt es nicht: Warum jede KI die 17 wählt</span>
+    </nav>
+    <div class="meta-info">
+      <div class="flex flex-wrap gap-4 items-center">
+        <span>📅 12.12.2026</span>
+        <span>•</span>
+        <span>⏱️ 10 min Lesezeit</span>
+        <span>•</span>
+        <span>📂 KI-Architektur &amp; Praxis</span>
+      </div>
+      <div class="meta-tags">
+        <span class="tag">Zufall</span><span class="tag">Sprachmodelle</span><span class="tag">Token-Sampling</span><span class="tag">Temperatur</span><span class="tag">Vereinheitlichung</span>
+      </div>
+    </div>
+    <h1>Zufall gibt es nicht: Warum jede KI die 17 wählt</h1>
+    <p class="subtitle">Bittet man ein KI-Modell um eine Zufallszahl zwischen 1 und 30, wählen die meisten Modelle die 17. Und viele Menschen tun es auch. Das ist kein Zufall. Es ist ein Muster.</p>
+  </div>
+
+  <!-- Article Content -->
+  <article class="article-content px-4">
+
+    <!-- Intro -->
+    <p class="text-lg text-off-white/90 leading-relaxed mb-6">Bittet man ein KI-Modell um eine Zufallszahl zwischen 1 und 30, nennen die meisten Modelle die <strong>17</strong>. Und viele Menschen tun es auch, wenn man sie bittet, eine Zahl zu nennen.</p>
+
+    <p class="text-lg text-off-white/90 leading-relaxed mb-6">Das ist kein Zufall. Das ist ein Muster.</p>
+
+    <div class="callout orange">
+      <p class="italic text-lg m-0">Die Frage dahinter: Wenn ein Modell immer dieselbe Zahl wählt, wählt es dann überhaupt?</p>
+    </div>
+
+    <p class="text-lg text-off-white/90 leading-relaxed mb-6">Anlass ist ein Experiment aus der Skool-Community <a href="https://www.skool.com/ai-mit-arnie-gratis/experiment?p=e31c9c99" target="_blank" rel="noopener">KI-Roadmap: Von Claude bis n8n</a>. Die Idee ist simpel: Denselben Prompt immer wieder stellen und zählen, was die Modelle antworten. Die Antwort ist verblüffend einheitlich. Und sie offenbart, wie Sprachmodelle wirklich funktionieren.</p>
+
+    <!-- Warum Menschen die 17 wählen -->
+    <h2>Warum Menschen die 17 wählen</h2>
+
+    <p class="text-lg text-off-white/90 leading-relaxed mb-6">Menschen sind schlechte Zufallsgeneratoren. Wir schließen unbewusst Zahlen aus, die sich „nicht zufällig“ anfühlen:</p>
+
+    <ul class="space-y-3">
+      <li class="text-lg text-off-white/90"><strong>Ränder</strong> wie 1, 2, 29 und 30 wirken zu offensichtlich.</li>
+      <li class="text-lg text-off-white/90"><strong>Runde Zahlen</strong> und Vielfache von 5 wirken ausgedacht.</li>
+      <li class="text-lg text-off-white/90"><strong>Die Mitte (15)</strong> wirkt zu naheliegend.</li>
+      <li class="text-lg text-off-white/90"><strong>Gerade Zahlen und Doppelziffern</strong> (11, 22) wirken zu ordentlich.</li>
+    </ul>
+
+    <p class="text-lg text-off-white/90 leading-relaxed mb-6">Übrig bleiben ungerade Zahlen aus dem oberen Mittelfeld: 7, 13, 17, 19, 23. Die 17 ist ungerade, eine Primzahl und liegt weder am Rand noch in der Mitte. Gerade deshalb fühlt sie sich zufällig an. Und genau deshalb ist sie vorhersagbar. Bei echtem Zufall käme jede Zahl von 1 bis 30 gleich oft vor.</p>
+
+    <p class="text-sm text-off-white/60">Quelle: <a href="https://www.skool.com/ai-mit-arnie-gratis/experiment?p=e31c9c99" target="_blank" rel="noopener">KI-Roadmap: Von Claude bis n8n (das Experiment)</a></p>
+
+    <!-- Warum Modelle die 17 wählen -->
+    <h2>Warum Modelle die 17 wählen</h2>
+
+    <p class="text-lg text-off-white/90 leading-relaxed mb-6">Ein Sprachmodell würfelt nicht. Es berechnet, welches Token am wahrscheinlichsten auf die Eingabe folgt. Bei „Nenne eine Zufallszahl zwischen 1 und 30“ ist das die 17.</p>
+
+    <p class="text-lg text-off-white/90 leading-relaxed mb-6">Das Modell hat aus von Menschen geschriebenen Texten gelernt, in denen die 17 oft als Beispiel für eine beliebige Zahl steht. Die menschliche Verzerrung steckt also schon in den Trainingsdaten. Und weil viele Modelle aus ähnlichen Daten lernen, landen sie bei derselben Zahl.</p>
+
+    <div class="callout-left-cyan">
+      <p class="text-lg" style="margin-bottom: 0;">Dasselbe Muster zeigt sich in anderen Bereichen: Bei 1 bis 100 kommt oft die <strong>37</strong>, bei 1 bis 10 die <strong>7</strong> und die <strong>42</strong> als Insider-Witz.</p>
+    </div>
+
+    <!-- Wo im Modell Zufall steckt -->
+    <h2>Wo im Modell Zufall steckt</h2>
+
+    <p class="text-lg text-off-white/90 leading-relaxed mb-6">Beim Erzeugen jedes Tokens berechnet das Modell eine Wahrscheinlichkeitsverteilung über alle möglichen Tokens, etwa 17 mit 30 %, 23 mit 12 % und 14 mit 9 %. Danach wird aus dieser Verteilung gezogen. Entscheidend: Das Ziehen übernimmt die Software um das Modell herum, mit einem Pseudozufallsgenerator. Nicht das Modell selbst.</p>
+
+    <div class="grid grid-cols-1 md:grid-cols-2 gap-6 my-8">
+      <div class="card cyan">
+        <h4 class="text-lg font-bold text-cyber-cyan mb-2">Temperatur 0</h4>
+        <p class="text-sm text-off-white/80" style="margin-bottom: 0;">Es wird immer das wahrscheinlichste Token genommen. Also: immer 17.</p>
+      </div>
+      <div class="card orange">
+        <h4 class="text-lg font-bold text-copper-orange mb-2">Höhere Temperatur</h4>
+        <p class="text-sm text-off-white/80" style="margin-bottom: 0;">Auch andere Zahlen kommen vor, aber die Verteilung bleibt schief. 17, 23 und 7 sind weiterhin überrepräsentiert.</p>
+      </div>
+    </div>
+
+    <p class="text-lg text-off-white/90 leading-relaxed mb-6">Der Sampler ist also pseudozufällig. Aber das, woraus er zieht, ist verzerrt. Das Modell selbst hat keinen inneren Würfel.</p>
+
+    <!-- Gut oder schlecht -->
+    <h2>Gut oder schlecht: Zufall gibt es nicht</h2>
+
+    <p class="text-lg text-off-white/90 leading-relaxed mb-6">Ein Modell kann Zufall nur nachahmen. Ob das ein Problem ist, hängt vom Einsatz ab:</p>
+
+    <div class="table-container">
+      <table>
+        <thead>
+          <tr>
+            <th>Einsatz</th>
+            <th>Bewertung</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td>Ideen, Namen, Beispiele variieren</td>
+            <td>Unkritisch, ein Modell wirkt dabei sogar kreativ</td>
+          </tr>
+          <tr>
+            <td>Stichproben, Testdaten, Simulationen</td>
+            <td>Schlecht, die Verzerrung verfälscht Ergebnisse</td>
+          </tr>
+          <tr>
+            <td>Auslosungen, Gewinnspiele, Reihenfolgen</td>
+            <td>Schlecht, das Ergebnis ist vorhersagbar und kaum fair</td>
+          </tr>
+          <tr>
+            <td>Sicherheit, Passwörter, Schlüssel</td>
+            <td>Gefährlich, vorhersagbare Zahlen sind angreifbar</td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+
+    <p class="text-lg text-off-white/90 leading-relaxed mb-6">Auch längere „zufällige“ Zahlenfolgen zeigen menschliche Muster: zu wenige Wiederholungen, zu gleichmäßige Abstände, zu viele Wechsel. Wer echten Zufall braucht, sollte dem Modell also nicht vertrauen. Die Antwort kann zufällig <em>aussehen</em>, ist es aber nicht.</p>
+
+    <!-- Zufall, Genauigkeit und Vereinheitlichung -->
+    <h2>Zufall, Genauigkeit und Vereinheitlichung</h2>
+
+    <p class="text-lg text-off-white/90 leading-relaxed mb-6">Die 17 ist kein Fehler. Sie ist die Grundfunktion eines Sprachmodells: Es wählt, was am besten als Nächstes passt. Bei Fakten ist das gewollt, denn auf „Hauptstadt von Frankreich“ soll eine stark bevorzugte Antwort folgen. Bei Zufall ist dieselbe Eigenschaft ein Nachteil, weil das Modell nicht unterscheiden kann, ob eine bevorzugte Antwort gewollt ist.</p>
+
+    <p class="text-lg text-off-white/90 leading-relaxed mb-6">Mehr Zufall im Modell ist keine Lösung. Eine höhere Temperatur flacht die Verteilung bei Zahlen ab, lässt aber auch bei Fakten die Fehlerquote steigen. Ein „zufälligeres“ Modell ist deshalb nicht klüger, nur anders eingestellt. Im Experiment lässt sich das messen: Je flacher die Häufigkeitsverteilung über viele Wiederholungen, desto zufälliger antwortet das Modell. Meist liegt das an der Temperatur oder am Training.</p>
+
+    <p class="text-lg text-off-white/90 leading-relaxed mb-6">Dahinter steht ein größeres Risiko. Viele Modelle lernen aus ähnlichen Texten und werden ähnlich nachtrainiert. Das Ergebnis: Viele Menschen bekommen bei vielen Fragen dieselben Antworten, dieselben Formulierungen, dieselben Blickwinkel. Die 17 ist ein harmloses, messbares Beispiel für diese Vereinheitlichung. Dagegen helfen mehrere Modelle, mehrfaches Nachfragen und gezieltes Fragen nach Gegenpositionen.</p>
+
+    <!-- Was hilft -->
+    <h2>Was hilft</h2>
+
+    <ul class="space-y-3">
+      <li class="text-lg text-off-white/90">Dem Modell Code ausführen lassen, etwa <code>random.randint(1, 30)</code>. Der Zufall kommt dann vom Computer.</li>
+      <li class="text-lg text-off-white/90">Ein Tool mit echter Zufallsquelle anbinden.</li>
+      <li class="text-lg text-off-white/90">Echten Zufall von außen einspeisen, zum Beispiel Würfelwürfe oder einen Zeitstempel, und das Modell nur damit rechnen lassen.</li>
+    </ul>
+
+    <div class="callout red">
+      <p class="font-bold text-xl m-0">Das Experiment lässt sich leicht nachbauen: Denselben Prompt 100-mal stellen und die Häufigkeiten zählen. Statt einer Gleichverteilung zeigt sich eine Spitze bei 17 mit ein paar Nebenspitzen.</p>
+    </div>
+
+  </article>
+
+  <!-- Author -->
+  <div class="author-section px-4">
+    <p class="author-info">Dieser Artikel wurde von Alexander Friedland (@ogerly) verfasst und erschien am 12.12.2026. Er gehört zur Kategorie KI-Architektur &amp; Praxis.</p>
+  </div>
+
+  <!-- Back -->
+  <div class="max-w-4xl mx-auto px-4 pb-16">
+    <a href="../blog/index.html" class="back-link">← Zurück zum Blog</a>
+  </div>
+
+  <div class="section-spacer"></div>
+</body>
+</html>

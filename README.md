@@ -1,25 +1,24 @@
 # Alexander Friedland
 
-Persönliche Website — Softwareentwickler seit 1999.
+Persönliche Website. Softwareentwickler seit 1999.
 
 ## Motto
 
 **Lokal · Autonom · Souverän**
 
-## Blog — Neuester Artikel
+## Blog: Neuester Artikel
 
-> **Irregular: Das Labor, das die Tests kontrolliert – und der Hype, der die Bewertung treibt**
-> 06.10.2026 · 10 min Lesezeit · Security & KI
+> **Zufall gibt es nicht: Warum jede KI die 17 wählt**
+> 12.12.2026 · 10 min Lesezeit · KI-Architektur & Praxis
 >
-> Wer die Tests kontrolliert, prägt die Standards. Wer die Standards prägt, steuert den Zugang.
+> Bittet man ein KI-Modell um eine Zufallszahl zwischen 1 und 30, wählen die meisten Modelle die 17. Und viele Menschen tun es auch.
 >
-> [Artikel lesen →](https://ogerly.github.io/alexander-friedland/blog/blog-irregular-labor-kontrolliert-tests.html)
+> [Artikel lesen →](https://ogerly.github.io/alexander-friedland/blog/blog-zufall-gibt-es-nicht-warum-jede-ki-die-17-waehlt.html)
 
-**Inhalt in Kürze:** Hinter den „ausgebrochenen“ Frontier-Modellen steht ein gemeinsamer
-Nenner: dasselbe Labor — Irregular (früher Pattern Labs) — betrieb die Testumgebungen.
-Vom AI-Safety-Seed über die Verknüpfung mit staatlichen Instituten bis zum Bewertungssprung:
-Wie ein geschlossener Kreislauf aus Tests, Regulierungsdruck und Kapital funktioniert —
-und wer am Ende draußen bleibt, wenn dezentrale und lokale Modelle nicht zertifizierbar sind.
+**Inhalt in Kürze:** Menschen und Modelle wählen dieselbe „Zufallszahl“, weil die menschliche
+Verzerrung schon in den Trainingsdaten steckt. Vom Pseudozufallsgenerator im Sampler über
+Temperatur-Verhalten bis zur tieferen Frage: Wenn alle Modelle ähnlich antworten, verlieren
+wir an Vielfalt. Und was wirklich hilft, wenn es auf echten Zufall ankommt.
 
 **Alle Artikel:** [Schreibwerk & Logbuch](https://ogerly.github.io/alexander-friedland/blog/)
 

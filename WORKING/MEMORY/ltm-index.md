@@ -43,15 +43,21 @@
 |------|-----------|-------|-------------|
 | 2026-10-06 | WP-2026-10-06-RES-Blog-Irregular.md | RES | Neuer Blog-Artikel „Irregular: Das Labor, das die Tests kontrolliert – und der Hype, der die Bewertung treibt" (06.10.2026, 10 min, „Security & KI", ~704 W, 1:1 aus NEUER-ARTIKEL-TEXT.md) — volles Publikationspaket: HTML + Hero (`blog-images/Irregular.jpg`, 1168×784, User-Name beibehalten) + metadata (erstes Element, 25 posts) + index.html-Grid + blog/index.html + README (ersetzt Märchen-Block). Anreicherung: Orange-Callout (Irregular/Pattern Labs), Muster-Kette (ul + orange Pfeile), roter Callout (Schluss-Punch). Social-Media-Texte im WP. **Deploy:** Commit `18efea2` + Push `c3ccd33..18efea2` (SSH fehl → einmaliger `.env`-Token-Push; CRLF-Haken: `tr -d '\r'`). **Security:** github.com-Eintrag mit PAT aus `~/.git-credentials` entfernt (HF-Einträge verbleiben). Live: 4× HTTP 200, beide Grids zeigen Artikel oben. |
 
+### 2026-12-12 
+
+| Date | Workpaper | Topic | Description |
+|------|-----------|-------|-------------|
+| 2026-12-12 | WP-2026-12-12-RES-Blog-Zufall-17.md | RES | Neuer Blog-Artikel „Zufall gibt es nicht: Warum jede KI die 17 wählt" (12.12.2026, 10 min, „KI-Architektur & Praxis", 691 W, 1:1 aus NEUER-ARTIKEL-TEXT.md) — volles Publikationspaket: HTML + Hero (`blog-images/zufall-gibt-es-nicht-warum-jede-ki-die-17-waehlt.png`, 1200×630) + metadata (erstes Element, 26 posts) + index.html-Grid + blog/index.html + README (ersetzt Irregular-Block). **Hero:** OpenCode-Image-API fehlgeschlagen (API-Balance leer) → **lokale PIL-Renderung** im Site-Design (glühendes 17 + Histogramm-Spitze bei 17 + orange Markierung; Skript `/tmp/opencode/gen-hero-17.py`). Anreicherung: Orange-Callout (Frage), Cyan-Callout (37/7/42), 2-Karten-Grid (Temperatur), Tabelle (Einsatz/Bewertung), roter Callout (Schluss-Punch). User-Entscheidung: Titel-Option 2, **kein Commit** in dieser Session — Commit/Push + Social-Preview + Posting = Alexander. |
+
 ## Key Artifacts
 
 - `index.html` — Portfolio-Seite (Hero, Blog, Videos, Über, CV, Kontakt)
 - `style.css` — Styles (Reset, Base, Components, Utilities)
 - `app.js` — Entry Point (nav, hero, reveal, contact, compass)
 - `components/` — nav.js, hero.js, reveal.js, contact.js, compass.js
-- `blog/` — 25 statische Blog-Artikel (HTML mit OG-Tags) + `blog/index.html` (Blog-Übersicht, statisch)
-- `blog-images/` — 27 Blog-Bilder
-- `data/blog-metadata.json` — Metadaten aller 25 Artikel
+- `blog/` — 26 statische Blog-Artikel (HTML mit OG-Tags) + `blog/index.html` (Blog-Übersicht, statisch)
+- `blog-images/` — 28 Blog-Bilder
+- `data/blog-metadata.json` — Metadaten aller 26 Artikel
 - `WORKING/WHITEPAPER/` — Stable architecture docs
 - `WORKING/WORKPAPER/` — Session workpapers
 - `.agent.json` — AAMS/2.0 manifest
@@ -81,7 +87,7 @@ Dieser Stack funktioniert überall — für jedes Projekt. Keine Cloud, keine Ab
 ### Hauptplattformen
 
 1. **AAMS** — Agent Manifest. Every Agent. One File. → github.com/ogerly/AAMS
-2. **Blog** — 25 Artikel als statische HTML. Tailwind + DaisyUI per CDN. → ogerly.github.io/alexander-friedland/blog/
+2. **Blog** — 26 Artikel als statische HTML. Tailwind + DaisyUI per CDN. → ogerly.github.io/alexander-friedland/blog/
 3. **YouTube** — @DEVmatrose (Videos über KI, Coding, dezentrale Systeme)
 4. **GitHub** — @ogerly (Open Source, 12+ Jahre)
 

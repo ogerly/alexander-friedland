@@ -67,9 +67,33 @@ Publikationspaket veröffentlichen:
 - [x] Hero-Bild (lokale PIL-Renderung nach API-Fehlschlag)
 - [x] DIARY + LTM Ingest
 - [x] Workpaper abschließen (Status complete, ## abschuss, ## social-media)
-- [ ] **Commit + Push auf User-Anweisung** (User-Entscheidung 12.12.2026: in dieser Session kein Commit)
+- [x] **Commit + Push (12.12.2026, auf User-Anweisung):** `04ffded` (Artikel-Paket, 10 Dateien)
+      + `0b61ad7` (Social/Regeln, 7 Dateien) → `60eeaf8..0b61ad7 main → main`
+- [x] Live-Verifikation: 4× HTTP 200 (Artikel, Hero-Bild, /blog/, Root). Beide Grids zeigen
+      den Artikel an erster Position
 - [ ] Social-Preview prüfen (opengraph.xyz / cards-dev.twitter.com). Alexander
-- [ ] Social-Media-Posts aus `## social-media` posten (X, Telegram, LinkedIn)
+- [ ] Social-Media-Posts aus `WORKING/SOCIAL/2026-12-12-….txt` posten (X, Telegram, LinkedIn, Skool Forum)
+
+## deploy (2026-12-12)
+
+- **Commits:** `04ffded` („Blog: Zufall gibt es nicht … Artikel, Publikationspaket,
+  Workpaper, AAMS-Ritual (DIARY/LTM)", 10 Dateien) + `0b61ad7` („Prozess: Social-Texte
+  als fester Ordner (WORKING/SOCIAL) + Schreibstil-Regel …", 7 Dateien)
+- **Push:** `60eeaf8..0b61ad7 main → main`
+  - SSH fehlgeschlagen (Permission denied, Pub-Key nicht bei GitHub)
+  - **Einmaliger Push mit `.env`-Token** (frischer Classic PAT vom User, 12.12.2026,
+    gemäß `security-token-regeln.md`, nicht persistiert)
+  - API-Check vor Push: HTTP 200, push-Permission = true
+- **Security-Nachzug (bindend):** `~/.git-credentials` enthielt nach dem Push 2 github.com-
+  Einträge mit dem Token (credential.helper=store hatte sie geschrieben) → **entfernt**.
+  2 huggingface.co-Einträge verbleiben (andere Service, User-Entscheidung).
+- **Live-Verifikation (alle HTTP 200, 12.12.2026):**
+  - https://ogerly.github.io/alexander-friedland/blog/blog-zufall-gibt-es-nicht-warum-jede-ki-die-17-waehlt.html
+  - https://ogerly.github.io/alexander-friedland/blog-images/zufall-gibt-es-nicht-warum-jede-ki-die-17-waehlt.png
+  - https://ogerly.github.io/alexander-friedland/blog/ (neuer Artikel an erster Position)
+  - https://ogerly.github.io/alexander-friedland/ (Grid zeigt den Artikel oben)
+- **Nächste Schritte für Alexander:** Social-Preview (opengraph.xyz / cards-dev.twitter.com)
+  + Posting aus der SOCIAL-Datei
 
 ## abschuss (2026-12-12)
 

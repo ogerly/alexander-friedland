@@ -81,8 +81,8 @@ Social-Texte für Blog-Artikel als festen Prozess verankern (User-Vorschlag 12.1
 - [x] READ-AGENT.md vermerkt (Social + Schreibstil)
 - [x] Workpaper-Verweis (17-WP) + DIARY + LTM
 - [x] Schreibstil-Nachzug: 17-Artikel (HTML/Meta), README, Grids, Metadaten, Social-Datei, WP-Sektionen
-- [ ] **Commit + Push mit dem ausstehenden Artikel-Paket** (Push blockiert: `.env`-Token 401,
-      SSH-Key nicht bei GitHub. User-Entscheidung A/B steht aus)
+- [x] **Commit + Push (12.12.2026):** `0b61ad7` + `04ffded` → `60eeaf8..0b61ad7 main → main`
+      (einmalige `.env`-Token-URL, User-Option B). Live 4× HTTP 200
 - [ ] Posting: 17-Artikel aus SOCIAL-Datei (X, Telegram, LinkedIn, Skool Forum) = Alexander
 - [ ] Bei Gelegenheit: SOCIAL-Dateien für ältere Artikel nachliefern (optional, auf Anfrage)
 
@@ -104,5 +104,7 @@ Social-Texte für Blog-Artikel als festen Prozess verankern (User-Vorschlag 12.1
   Doppelpunkt ersetzt. Gilt für alle zukünftigen Texte
 - 17-WP: `## social-media` verweist jetzt auf die SOCIAL-Datei (Alt-Text bleibt als Snapshot)
 - DIARY + LTM aktualisiert (Social + STYL-Zeile 2026-12-12, Key Artifacts, Blog-Architektur)
-- **Nächste Schritte für Alexander:** Posting aus SOCIAL-Datei. Commit/Push nach
-  Auth-Lösung (Token 401 / SSH-Key)
+- **Deploy (12.12.2026):** Push `60eeaf8..0b61ad7 main → main` (einmalige `.env`-Token-URL,
+  User-Option B). Live 4× HTTP 200, beide Grids zeigen den Artikel oben.
+  Security-Nachzug: 2 github.com-Token-Einträge aus `~/.git-credentials` entfernt
+- **Nächste Schritte für Alexander:** Posting aus der SOCIAL-Datei + Social-Preview
